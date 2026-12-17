@@ -3,268 +3,376 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dulsara Pieris | Web Developer in Sri Lanka</title>
-  <meta name="description" content="Student web developer in Sri Lanka building fast, mobile-friendly websites for businesses and students. WhatsApp for a free quote." />
+  <title>Dulsara Pieris | Student Web Developer in Sri Lanka</title>
+  <meta name="description" content="Dulsara Pieris is an independent student developer from Sri Lanka building modern, responsive websites for individuals, small businesses, and organisations." />
   <meta name="theme-color" content="#0b1220" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%2316a34a'/%3E%3Ctext x='32' y='38' font-size='28' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3EDP%3C/text%3E%3C/svg%3E">
   <style>
     :root{
-      --bg:#0b1220; --bg2:#0f172a; --card:#111b2e; --card2:#0f1a2b;
-      --text:#e6edf7; --muted:#9fb0c7; --line:#22324a;
-      --accent:#22c55e; --accent-soft:#132a1d; --accent-text:#86efac;
-      --blue:#60a5fa; --max:1060px; --radius:16px;
+      --bg:#0a101a; --bg2:#0f1726; --surface:#121c2d; --surface2:#0f1827;
+      --text:#e8eef7; --muted:#9aabc2; --line:#23324a;
+      --accent:#4ade80; --accent-strong:#22c55e; --accent-soft:#12261b;
+      --link:#8fd3ff; --max:1080px; --radius:16px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#09101c 0%,#0f172a 100%);color:var(--text);line-height:1.6}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    img{max-width:100%;display:block}
     a{color:inherit}
+    a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
     .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-    .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,18,32,.75);border-bottom:1px solid rgba(34,50,74,.7)}
-    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-    .brand{font-weight:700;letter-spacing:.2px;text-decoration:none}
-    .brand span{color:var(--accent-text)}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(10,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(35,50,74,.8)}
+    .nav-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.2px}
+    .brand span{color:var(--accent)}
     .nav-links{display:flex;gap:18px;flex-wrap:wrap}
     .nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
     .nav-links a:hover{color:var(--text)}
-    .hero{padding:56px 0 28px}
-    .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:end}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-text);border:1px solid #1f5a37;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
-    .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.12)}
-    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
-    h1 .name{color:#f8fafc}
-    h1 .role{color:#86efac}
-    .lead{font-size:18px;color:#c8d6e8;max-width:720px;margin:0}
-    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650;font-size:15px;border:1px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease}
     .btn:hover{transform:translateY(-1px)}
-    .btn-primary{background:var(--accent);color:#052e16}
-    .btn-primary:hover{background:#34d166}
-    .btn-secondary{background:rgba(255,255,255,.02);border-color:#334862;color:var(--text)}
-    .btn-secondary:hover{border-color:#4b6587}
-    .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
-    .meta span{display:inline-flex;align-items:center;gap:8px}
-    .hero-card{background:linear-gradient(180deg,rgba(17,27,46,.95),rgba(13,21,36,.95));border:1px solid var(--line);border-radius:20px;padding:24px}
-    .hero-card h3{margin:0 0 10px;font-size:16px;color:#dbe7f5}
-    .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-    .checklist li{color:#c8d6e8;font-size:14px;padding-left:22px;position:relative}
-    .checklist li:before{content:"✓";position:absolute;left:0;color:#4ade80;font-weight:700}
-    section{padding:34px 0}
-    .section-head{margin-bottom:18px}
-    .section-head h2{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
-    .section-head p{margin:0;color:var(--muted);max-width:720px}
+    .btn-primary{background:var(--accent-strong);color:#062a12}
+    .btn-primary:hover{background:#39d46d}
+    .btn-secondary{background:transparent;border-color:#35506f;color:var(--text)}
+    .btn-secondary:hover{border-color:#5a7ea8}
+    .hero{padding:64px 0 30px;border-bottom:1px solid #182236}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#bfeccf;background:var(--accent-soft);border:1px solid #234a34;padding:7px 12px;border-radius:999px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(74,222,128,.12)}
+    h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 16px;max-width:900px}
+    h1 .soft{color:#b8f0cc}
+    .lead{font-size:19px;color:#c9d7e8;max-width:760px;margin:0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{margin-top:22px;color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+    section{padding:44px 0}
+    .section-head{margin-bottom:22px;max-width:760px}
+    .kicker{color:#9fd8b1;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+    .section-head p{margin:0;color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .card{background:rgba(17,27,46,.82);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-    .card:hover{border-color:#355074}
-    .card h3{margin:0 0 8px;font-size:20px}
-    .card p{margin:0}
-    .price{font-size:28px;font-weight:800;color:#86efac;margin:10px 0 6px;letter-spacing:-.01em}
-    .price span{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+    .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+    .card p{margin:0;color:var(--muted)}
     .muted{color:var(--muted)}
     .small{font-size:14px}
-    ul.features{padding-left:18px;margin:14px 0 0;color:#cdd9ea}
-    ul.features li{margin:8px 0}
-    .pill{display:inline-block;font-size:12px;font-weight:700;color:#93c5fd;background:#10243d;border:1px solid #23456f;padding:5px 9px;border-radius:999px;margin-bottom:12px}
-    .featured{border-color:#2f6b45;box-shadow:0 0 0 1px rgba(74,222,128,.08)}
-    .featured .pill{color:#86efac;background:#132a1d;border-color:#2f6b45}
-    .project-links{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
-    .project-links a{color:#7dd3fc;text-decoration:none;font-weight:600;font-size:14px}
+    .about-text p{margin:0 0 14px;color:#cfdae9}
+    .about-text p:last-child{margin-bottom:0}
+    .list{margin:12px 0 0;padding-left:18px;color:#cfdae9}
+    .list li{margin:8px 0}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .tag{font-size:12px;color:#b8cce2;background:#0e1725;border:1px solid #2a3b55;padding:5px 9px;border-radius:999px}
+    .price{font-size:28px;font-weight:800;color:#b8f0cc;margin:10px 0 6px;letter-spacing:-.01em}
+    .price span{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
+    .pill{display:inline-block;font-size:12px;font-weight:700;color:#9fd3ff;background:#102236;border:1px solid #294a6a;padding:5px 9px;border-radius:999px;margin-bottom:12px}
+    .featured{border-color:#2f6a48}
+    .featured .pill{color:#b8f0cc;background:#13281d;border-color:#2f6a48}
+    .project-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+    .project-links a{color:var(--link);text-decoration:none;font-weight:600;font-size:14px}
     .project-links a:hover{text-decoration:underline}
-    .steps .card{position:relative}
-    .step-num{width:32px;height:32px;border-radius:10px;background:#132a1d;color:#86efac;border:1px solid #2f6b45;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:14px}
-    .contact{background:linear-gradient(180deg,#0f1f17,#0f1a16);border:1px solid #1f4a35;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
-    .contact h2{margin:0 0 8px;font-size:32px}
-    .contact p{margin:0}
-    .contact-list{display:grid;gap:10px;margin-top:18px}
-    .contact-list a{color:#cfe7da;text-decoration:none}
-    .contact-list strong{color:#f0fdf4}
-    .contact-box{background:rgba(0,0,0,.18);border:1px solid #28543d;border-radius:16px;padding:18px}
-    .contact-box p{margin:0 0 14px;color:#cde3d7;font-size:14px}
-    footer{padding:28px 0 40px;color:#7f93ab;font-size:14px}
-    footer .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #1d2a3d;padding-top:20px}
-    @media (max-width: 900px){
-      .hero-grid,.contact{grid-template-columns:1fr}
-      .grid{grid-template-columns:1fr}
+    .steps .num{width:32px;height:32px;border-radius:9px;background:#13281d;color:#b8f0cc;border:1px solid #2f6a48;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:14px}
+    .faq{display:grid;gap:12px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+    summary{cursor:pointer;padding:16px 18px;font-weight:650;list-style:none;position:relative;padding-right:42px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";position:absolute;right:18px;top:14px;color:var(--muted);font-size:20px;line-height:1}
+    details[open] summary:after{content:"–"}
+    details .answer{padding:0 18px 18px;color:var(--muted)}
+    .contact{background:#101a1a;border:1px solid #23443a;border-radius:20px;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .contact h2{margin-top:0}
+    .contact-links{display:grid;gap:10px;margin-top:18px}
+    .contact-links a{color:#d7ebe1;text-decoration:none}
+    .contact-links a:hover{text-decoration:underline}
+    .contact-box{background:rgba(0,0,0,.16);border:1px solid #2a5446;border-radius:14px;padding:20px}
+    footer{padding:28px 0 40px;color:#8397ae;font-size:14px;border-top:1px solid #182236}
+    .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+    .foot-links{display:flex;gap:14px;flex-wrap:wrap}
+    .foot-links a{color:#9fb0c7;text-decoration:none}
+    .foot-links a:hover{color:var(--text)}
+    @media (max-width: 920px){
+      .grid,.two-col,.contact{grid-template-columns:1fr}
       .nav-links{display:none}
-      .hero{padding-top:36px}
+      .hero{padding-top:42px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .btn{transition:none}
     }
   </style>
 </head>
 <body>
   <nav class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">Dulsara <span>Pieris</span></a>
-      <div class="nav-links">
+      <a class="brand" href="#top">dulsara<span>.dev</span></a>
+      <div class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
-        <a href="#process">How it works</a>
+        <a href="#approach">Approach</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </div>
-      <a class="btn btn-primary" style="padding:10px 14px;font-size:14px" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%27m%20interested%20in%20a%20website" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-primary" style="padding:10px 14px;font-size:14px" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%27d%20like%20to%20talk%20about%20a%20website" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </nav>
 
   <main id="top">
-    <div class="wrap hero">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow"><span class="dot"></span>Available for projects this month</span>
-          <h1><span class="name">Dulsara Pieris</span><br><span class="role">Web Developer in Sri Lanka</span></h1>
-          <p class="lead">I build fast, mobile-friendly websites that help businesses and students get more calls and WhatsApp inquiries. Simple pricing, quick delivery, and clear communication.</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%20need%20a%20website%20for%20my%20business" target="_blank" rel="noopener">Get a Free Quote on WhatsApp</a>
-            <a class="btn btn-secondary" href="#projects">See Projects</a>
-          </div>
-          <div class="meta">
-            <span>📍 Sri Lanka</span>
-            <span>⚡ 2–5 day delivery</span>
-            <span>💬 WhatsApp-friendly</span>
-          </div>
-          <p class="muted small" style="margin-top:18px">Student developer • Web dev • Game dev (Godot) • Networking • Robotics • <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener" style="color:#93c5fd">itch.io</a> • <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener" style="color:#93c5fd">GitHub</a></p>
+    <header class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>Independent student developer in Sri Lanka</span>
+        <h1>Websites built with <span class="soft">curiosity, creativity, and code.</span></h1>
+        <p class="lead">I’m Dulsara — a student developer who builds modern, responsive websites for individuals, small businesses, and organisations. I like turning ideas into practical digital products that are clear, useful, and easy to use.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%20need%20a%20website" target="_blank" rel="noopener">Start a project on WhatsApp</a>
+          <a class="btn btn-secondary" href="#projects">See my work</a>
         </div>
-        <aside class="hero-card">
-          <h3>What you get</h3>
-          <ul class="checklist">
-            <li>Mobile-friendly design that works on any phone</li>
-            <li>WhatsApp/call buttons so customers can contact you fast</li>
-            <li>Free hosting setup (Netlify/Vercel)</li>
-            <li>Simple, fixed price agreed before work starts</li>
-            <li>Preview within 24–48 hours after content is shared</li>
-          </ul>
-        </aside>
+        <div class="hero-note">
+          <span>Based in Sri Lanka</span>
+          <span>Websites, fixes, and small web projects</span>
+          <span>Clear communication & realistic timelines</span>
+        </div>
       </div>
-    </div>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">About me</div>
+          <h2>A real developer, learning by building.</h2>
+          <p>I’m not a big agency. I’m an independent young developer who cares about doing honest work and getting better with every project.</p>
+        </div>
+        <div class="two-col">
+          <div class="card about-text">
+            <p>I’m a student developer from Sri Lanka with a strong interest in web development, Linux, open-source software, and creative technology. I enjoy learning by building real projects — experimenting, solving problems, and improving the result step by step.</p>
+            <p>I work with modern web technologies like HTML, CSS, JavaScript, TypeScript, React, and Tailwind CSS to build responsive websites that work well on phones and desktops. I also enjoy working in Linux (Arch), using Git/GitHub, and building with tools that keep my workflow simple and reliable.</p>
+            <p>Outside of web work, I explore game development with Godot, software development, networking fundamentals, and robotics/embedded systems. Those interests shape how I think and build — but I only offer services I can realistically deliver.</p>
+          </div>
+          <div class="card">
+            <h3>What I can help with now</h3>
+            <ul class="list">
+              <li>Responsive websites and landing pages</li>
+              <li>Personal portfolios and small business sites</li>
+              <li>Frontend development with modern web tools</li>
+              <li>Website updates, fixes, and improvements</li>
+            </ul>
+            <h3 style="margin-top:20px">Currently learning / exploring</h3>
+            <ul class="list">
+              <li>Deeper software development practices</li>
+              <li>Networking fundamentals</li>
+              <li>Robotics and embedded systems</li>
+              <li>More advanced game and creative tech projects</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="services">
       <div class="wrap">
         <div class="section-head">
-          <h2>Services</h2>
-          <p>Clear packages for small businesses and students. No hidden fees. 50% upfront, 50% on delivery.</p>
+          <div class="kicker">Services</div>
+          <h2>Realistic services I can deliver.</h2>
+          <p>Simple, clear offers for people who need a practical website — not an overcomplicated package.</p>
         </div>
         <div class="grid">
           <div class="card">
-            <div class="pill">Quick start</div>
-            <h3>Starter Website</h3>
-            <div class="price">Rs. 20,000 <span>/ 2 days</span></div>
-            <p class="muted">Best for getting online fast with the essentials.</p>
-            <ul class="features">
-              <li>1-page mobile-friendly website</li>
-              <li>WhatsApp/call buttons</li>
-              <li>Services & contact section</li>
-              <li>Free hosting setup</li>
+            <div class="pill">Starter</div>
+            <h3>Landing Page / Personal Portfolio</h3>
+            <div class="price">Rs. 20,000 <span>/ ~2 days</span></div>
+            <p>A clean one-page site to introduce you, your work, or your business.</p>
+            <ul class="list">
+              <li>Mobile-friendly responsive layout</li>
+              <li>WhatsApp/call/contact buttons</li>
+              <li>Clear sections for your content</li>
+              <li>Free hosting setup (GitHub Pages/Netlify/Vercel)</li>
             </ul>
           </div>
           <div class="card featured">
-            <div class="pill">Most popular</div>
-            <h3>Business Website</h3>
-            <div class="price">Rs. 45,000 <span>/ 4–5 days</span></div>
-            <p class="muted">A complete online presence for your business.</p>
-            <ul class="features">
+            <div class="pill">Most requested</div>
+            <h3>Small Business Website</h3>
+            <div class="price">Rs. 45,000 <span>/ ~4–5 days</span></div>
+            <p>A small multi-page website for businesses and organisations that need a solid online presence.</p>
+            <ul class="list">
               <li>3–5 pages (Home, About, Services, Gallery, Contact)</li>
-              <li>Mobile-friendly design</li>
-              <li>Contact form + Google Map</li>
-              <li>Basic SEO setup</li>
+              <li>Responsive design for mobile and desktop</li>
+              <li>Contact form / Google Map / WhatsApp link</li>
+              <li>Basic on-page SEO setup</li>
               <li>Free hosting setup</li>
             </ul>
           </div>
           <div class="card">
-            <div class="pill">Fast fix</div>
-            <h3>Quick Fix / Update</h3>
+            <div class="pill">Support</div>
+            <h3>Updates & Fixes</h3>
             <div class="price">Rs. 7,000 <span>/ same day–2 days</span></div>
-            <p class="muted">For existing websites that need improvements.</p>
-            <ul class="features">
-              <li>Bug fixes or UI tweaks</li>
-              <li>Speed/performance improvements</li>
-              <li>Content updates</li>
+            <p>For existing sites that need small improvements or troubleshooting.</p>
+            <ul class="list">
+              <li>UI tweaks and content updates</li>
+              <li>Responsive/mobile fixes</li>
+              <li>Basic troubleshooting</li>
               <li>Deployment help</li>
             </ul>
           </div>
         </div>
+        <p class="muted small" style="margin-top:14px">Pricing is a starting point. Final cost depends on scope. I’ll confirm the price and timeline before starting. Payment: 50% upfront, 50% on delivery.</p>
       </div>
     </section>
-
     <section id="projects">
       <div class="wrap">
         <div class="section-head">
-          <h2>Projects</h2>
-          <p>Selected public projects across web development, Godot game development, and Linux tooling.</p>
+          <div class="kicker">Projects</div>
+          <h2>Things I’ve built.</h2>
+          <p>Real projects from my GitHub and itch.io. These are personal, learning, and jam projects — not claimed as commercial client work unless stated.</p>
         </div>
         <div class="grid">
-          <div class="card">
-            <div class="pill">Web Dev</div>
+          <article class="card">
+            <div class="pill">Web development</div>
             <h3>Interact School Website</h3>
-            <p class="muted">A school club website built and deployed live with a clear layout, responsive design, and real-world content.</p>
-            <div class="project-links">
-              <a href="https://interact-school-website.vercel.app" target="_blank" rel="noopener">Live site →</a>
-              <a href="https://github.com/dulsara-pieris/interact-school-website" target="_blank" rel="noopener">GitHub →</a>
+            <p>A school club website built and deployed live, with a clear layout and mobile-friendly design.</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span><span class="tag">Vercel</span>
             </div>
-          </div>
-          <div class="card">
-            <div class="pill">Web Dev</div>
+            <div class="project-links">
+              <a href="https://interact-school-website.vercel.app" target="_blank" rel="noopener">Live preview →</a>
+              <a href="https://github.com/dulsara-pieris/interact-school-website" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pill">Web development</div>
             <h3>Mahamaya Web Dev Project</h3>
-            <p class="muted">A modern frontend project built with TypeScript/React (Vite), using component-based structure.</p>
-            <div class="project-links">
-              <a href="https://github.com/dulsara-pieris/mahamaya_web_dev-26" target="_blank" rel="noopener">GitHub →</a>
+            <p>A frontend web project built with a modern React + TypeScript setup and component-based structure.</p>
+            <div class="tag-row">
+              <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vite</span>
             </div>
-          </div>
-          <div class="card">
-            <div class="pill">Game Dev (Godot)</div>
+            <div class="project-links">
+              <a href="https://github.com/dulsara-pieris/mahamaya_web_dev-26" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pill">Game development</div>
             <h3>FUROR</h3>
-            <p class="muted">Fast-paced 2D action platformer built with Godot for the LevelStair Level Zero Game Jam. Playable in browser.</p>
-            <div class="project-links">
-              <a href="https://dulsara-pieris.itch.io/furor" target="_blank" rel="noopener">Play on itch.io →</a>
+            <p>A fast-paced 2D action platformer built for the LevelStair Level Zero Game Jam. Playable in the browser.</p>
+            <div class="tag-row">
+              <span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">2D</span>
             </div>
-          </div>
-          <div class="card">
-            <div class="pill">Game Dev (Godot)</div>
+            <div class="project-links">
+              <a href="https://dulsara-pieris.itch.io/furor" target="_blank" rel="noopener">Play / preview →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pill">Game development</div>
             <h3>sudoers</h3>
-            <p class="muted">A Godot platformer made for EXE Extended 2026 (Level Up). Browser-playable jam game with strong creativity/fun ratings.</p>
-            <div class="project-links">
-              <a href="https://dulsara-pieris.itch.io/sudoers" target="_blank" rel="noopener">Play on itch.io →</a>
+            <p>A browser-playable Godot platformer made for EXE Extended 2026 (Level Up), focused on gameplay and creative theme.</p>
+            <div class="tag-row">
+              <span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">Game Jam</span>
             </div>
-          </div>
-          <div class="card">
-            <div class="pill">Game Dev (Godot)</div>
+            <div class="project-links">
+              <a href="https://dulsara-pieris.itch.io/sudoers" target="_blank" rel="noopener">Play / preview →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pill">Game development</div>
             <h3>Godot Platformer</h3>
-            <p class="muted">A 2D platformer built in Godot using GDScript, covering movement, levels, and core game mechanics.</p>
-            <div class="project-links">
-              <a href="https://github.com/dulsara-pieris/platformer-godot" target="_blank" rel="noopener">GitHub →</a>
+            <p>A 2D platformer project exploring movement, levels, and core game mechanics in Godot.</p>
+            <div class="tag-row">
+              <span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">2D</span>
             </div>
-          </div>
-          <div class="card">
-            <div class="pill">Linux / Networking</div>
+            <div class="project-links">
+              <a href="https://github.com/dulsara-pieris/platformer-godot" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="pill">Linux / tooling</div>
             <h3>Tuxctl</h3>
-            <p class="muted">A Python CLI tool for Linux users to troubleshoot and fix common OS issues quickly (active development).</p>
-            <div class="project-links">
-              <a href="https://github.com/dulsara-pieris/tuxctl" target="_blank" rel="noopener">GitHub →</a>
+            <p>A Python CLI tool for Linux users to troubleshoot and fix common OS issues (active development, learning project).</p>
+            <div class="tag-row">
+              <span class="tag">Python</span><span class="tag">Linux</span><span class="tag">CLI</span>
             </div>
-          </div>
+            <div class="project-links">
+              <a href="https://github.com/dulsara-pieris/tuxctl" target="_blank" rel="noopener">Source code →</a>
+            </div>
+          </article>
         </div>
-        <p class="muted small" style="margin-top:14px">More: <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener" style="color:#93c5fd">GitHub profile</a> · <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener" style="color:#93c5fd">itch.io page</a></p>
+        <p class="muted small" style="margin-top:14px">More projects: <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener" style="color:var(--link)">GitHub</a> · <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener" style="color:var(--link)">itch.io</a></p>
       </div>
     </section>
 
-    <section id="process">
+    <section id="approach">
       <div class="wrap">
         <div class="section-head">
-          <h2>How it works</h2>
-          <p>A simple process so you know exactly what to expect.</p>
+          <div class="kicker">My approach</div>
+          <h2>Simple process, clear communication.</h2>
+          <p>I keep the workflow straightforward so you always know what’s happening and what to expect.</p>
         </div>
         <div class="grid steps">
           <div class="card">
-            <div class="step-num">1</div>
-            <h3>Message me</h3>
-            <p class="muted">Tell me about your business and what you need. I’ll recommend the right package and give a fixed price.</p>
+            <div class="num">1</div>
+            <h3>Understand the idea</h3>
+            <p>We talk about your goal, what you need, your content, and what “done” looks like.</p>
           </div>
           <div class="card">
-            <div class="step-num">2</div>
-            <h3>I build it</h3>
-            <p class="muted">Pay 50% upfront. I build the site and share a preview within 24–48 hours after receiving your content.</p>
+            <div class="num">2</div>
+            <h3>Plan the website</h3>
+            <p>I suggest a simple structure, confirm the scope, and agree on a fixed price and timeline.</p>
           </div>
           <div class="card">
-            <div class="step-num">3</div>
-            <h3>Go live</h3>
-            <p class="muted">You review it, I make 2 small revisions, then we launch. You pay the remaining 50% on delivery.</p>
+            <div class="num">3</div>
+            <h3>Design & develop</h3>
+            <p>I build the site with clean, responsive code and share a preview early so you can give feedback.</p>
           </div>
+          <div class="card">
+            <div class="num">4</div>
+            <h3>Test across devices</h3>
+            <p>I check the layout on mobile and desktop, fix issues, and make sure the important details work properly.</p>
+          </div>
+          <div class="card">
+            <div class="num">5</div>
+            <h3>Deploy & deliver</h3>
+            <p>I help launch the site (free hosting options available) and hand over what you need.</p>
+          </div>
+          <div class="card">
+            <div class="num">+</div>
+            <h3>Realistic expectations</h3>
+            <p>I’ll be honest about what I can do, how long it will take, and what’s included — no overpromising.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">FAQ</div>
+          <h2>Common questions.</h2>
+          <p>A few quick answers before you message me.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How much does a website cost?</summary>
+            <div class="answer">It depends on the size and features. My usual starting prices are Rs. 20,000 for a 1-page site, Rs. 45,000 for a small 3–5 page business website, and Rs. 7,000 for small fixes/updates. I’ll confirm a fixed price after understanding your requirements.</div>
+          </details>
+          <details>
+            <summary>How long will it take?</summary>
+            <div class="answer">A simple 1-page site usually takes around 2 days. A small business website usually takes around 4–5 days. The timeline depends on how quickly content (text, images, logo) is provided and the scope of the project.</div>
+          </details>
+          <details>
+            <summary>Do you offer revisions?</summary>
+            <div class="answer">Yes. I include 2 small revision rounds (text, image, or small layout tweaks). Bigger changes or new features outside the agreed scope can be quoted separately.</div>
+          </details>
+          <details>
+            <summary>Do I need to pay for hosting and a domain?</summary>
+            <div class="answer">Hosting can be free using platforms like GitHub Pages, Netlify, or Vercel for simple websites. A custom domain (like yourbusiness.lk or .com) is optional and usually paid separately by you to a domain provider. I can help you set it up.</div>
+          </details>
+          <details>
+            <summary>Can you maintain the website after it’s built?</summary>
+            <div class="answer">Yes, for small updates and fixes. We can agree on a one-time fix price or a simple arrangement depending on what you need.</div>
+          </details>
+          <details>
+            <summary>How do I start a project?</summary>
+            <div class="answer">Send me a message on WhatsApp with your name/business name, what you need, and any examples you like. I’ll reply with a simple plan, price, and timeline. If you’re happy, we start with 50% upfront and the content you want on the site.</div>
+          </details>
         </div>
       </div>
     </section>
@@ -273,18 +381,20 @@
       <div class="wrap">
         <div class="contact">
           <div>
-            <h2>Let’s build your website</h2>
-            <p class="muted">Message me with your business name and what you need. I’ll reply with a simple plan and price.</p>
-            <div class="contact-list">
+            <div class="kicker">Contact</div>
+            <h2>Have an idea? Let’s build it.</h2>
+            <p class="muted">Tell me what you need and I’ll give you an honest, simple plan. No pressure.</p>
+            <div class="contact-links">
               <div><strong>WhatsApp:</strong> <a href="https://wa.me/94743763737" target="_blank" rel="noopener">+94 74 376 3737</a></div>
               <div><strong>Email:</strong> <a href="mailto:dulsara.synapsnex@gmail.com">dulsara.synapsnex@gmail.com</a></div>
-              <div><strong>Location:</strong> Sri Lanka</div>
+              <div><strong>GitHub:</strong> <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener">github.com/dulsara-pieris</a></div>
+              <div><strong>itch.io:</strong> <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener">dulsara-pieris.itch.io</a></div>
             </div>
           </div>
           <div class="contact-box">
-            <p>Fastest way to reach me:</p>
-            <a class="btn btn-primary" style="width:100%" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%20need%20a%20website%20for%20my%20business" target="_blank" rel="noopener">Message on WhatsApp</a>
-            <p style="margin-top:14px;margin-bottom:0">Usually replies with a quote and timeline after you share your details.</p>
+            <p class="muted" style="margin-bottom:14px">The quickest way to reach me is WhatsApp.</p>
+            <a class="btn btn-primary" style="width:100%" href="https://wa.me/94743763737?text=Hi%20Dulsara%2C%20I%20need%20a%20website.%20My%20business%2Fname%20is%20..." target="_blank" rel="noopener">Message on WhatsApp</a>
+            <p class="muted small" style="margin-top:14px;margin-bottom:0">Tip: include your business name, what pages you need, and any reference sites you like.</p>
           </div>
         </div>
       </div>
@@ -293,11 +403,11 @@
 
   <footer>
     <div class="wrap foot">
-      <div>© 2026 Dulsara Pieris. Built in Sri Lanka.</div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener" style="color:#9fb0c7;text-decoration:none">GitHub</a>
-        <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener" style="color:#9fb0c7;text-decoration:none">itch.io</a>
-        <a href="mailto:dulsara.synapsnex@gmail.com" style="color:#9fb0c7;text-decoration:none">Email</a>
+      <div>© 2026 Dulsara Pieris · Independent student developer, Sri Lanka</div>
+      <div class="foot-links">
+        <a href="https://github.com/dulsara-pieris" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://dulsara-pieris.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <a href="mailto:dulsara.synapsnex@gmail.com">Email</a>
       </div>
     </div>
   </footer>
